@@ -1,10 +1,10 @@
 # Daniel Szemerey
 
-I build infrastructure for data that never stops arriving, and turn it into products.
+I build deep-tech infrastructure and translate it into products.
 
-**[leader0](https://leader0.com)**: a data plane for AI agents. [OpenSpans](https://openspans.com), its open-source router, redacts agents' traces once and sends each tool only its share. leader0 Logs keeps every session for years.
+**[leader0](https://leader0.com)**: a data plane for AI agents. It grew out of the machinery behind Aperiodic. [OpenSpans](https://openspans.com) is its open-source router, and leader0 Logs keeps the full traces.
 
-**[Aperiodic](https://aperiodic.io)**: market microstructure data for quants. leader0 grew out of the streaming we built to run it.
+**[Aperiodic](https://aperiodic.io)**: market microstructure data for quants, where I'm co-founder and co-CEO.
 
 <p>
   <a href="https://leader0.com"><img src="https://img.shields.io/badge/leader0_%E2%80%BA-000?style=for-the-badge" alt="leader0" /></a>
@@ -22,13 +22,13 @@ I build infrastructure for data that never stops arriving, and turn it into prod
 
 ### leader0: a data plane for AI agents
 
-Aperiodic moves a lot of streaming market data, so we wrote our own broker. AI agents turned out to need the same thing for their traces.
+We wrote our own message broker for Aperiodic, which handles massive amounts of streaming market data. It's leaderless, so writes keep going when a node fails. Agents produce the same kind of streams with their traces, so we turned it into a data plane for them.
 
 | Product | What it does |
 |---|---|
-| **[OpenSpans](https://github.com/openspans/openspans)** | Open-source router for AI agent traces. Redacts once, before any vendor sees them, then sends each tool its share: a full copy to your S3 bucket, samples to Braintrust or Langfuse. Apache-2.0. |
-| **[leader0](https://github.com/aperiodic-io/leader0)** | The leaderless message broker underneath. Every agent session gets its own ordered, replicated stream, and any node accepts writes, so writing continues through a node failure. Apache-2.0. |
-| **[leader0&nbsp;Logs](https://leader0.com/logs)** | Keeps every agent session in full and for years, hosted in the EU or in your own cloud. |
+| **[OpenSpans](https://github.com/openspans/openspans)** | Open-source router for AI agent traces. It redacts them once, before any vendor sees them, then sends each tool only what it should see (eg a full copy to your S3 bucket, a sample to Braintrust or Langfuse). Apache-2.0. |
+| **[leader0](https://github.com/aperiodic-io/leader0)** | Our leaderless message broker, written in Rust. Any node accepts writes, so there is no leader to elect when one goes down, and every agent session can have its own ordered, replicated stream. Apache-2.0. |
+| **[leader0&nbsp;Logs](https://leader0.com/logs)** | Keeps every agent session in full, for years, hosted in the EU or in your own cloud. |
 
 <p>
   <a href="https://github.com/openspans/openspans"><img src="https://img.shields.io/badge/Deploy_OpenSpans_%E2%80%BA-000?style=for-the-badge" alt="Deploy OpenSpans" /></a>
@@ -40,7 +40,7 @@ Aperiodic moves a lot of streaming market data, so we wrote our own broker. AI a
 
 ### Aperiodic: market microstructure data for quants
 
-Liquidity and order-flow metrics for crypto and RWA perpetuals on Binance, OKX and Hyperliquid, as parquet, through a CLI, a REST API, a Python SDK and an MCP server. A preview slice needs no API key:
+Liquidity and order-flow metrics for crypto and RWA perpetuals on Binance, OKX and Hyperliquid, as parquet, through a CLI, a REST API, a Python SDK and an MCP server. You can try it without an API key:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/aperiodic-io/cli/main/install.sh \
@@ -67,7 +67,7 @@ aperiodic flow --preview --exchange binance-futures --symbol perpetual-NVDA-USDT
 
 ### Research & earlier open source
 
-**[Accelerating Spatial Analysis with Neural Networks](https://github.com/szemyd/neuralnet-vga-analysis)** (MSc thesis, UCL Bartlett): a multilayer perceptron that estimates visibility graph analysis values without the graph computation, fast enough to make spatial analysis interactive while you design. Trained once, it works on any space.
+**[Accelerating Spatial Analysis with Neural Networks](https://github.com/szemyd/neuralnet-vga-analysis)** (MSc thesis, UCL Bartlett): I trained a multilayer perceptron to estimate visibility graph analysis values without computing the graph, which makes spatial analysis fast enough to use while you are still designing. It's trained once and works on any space.
 
 **[`fold`](https://github.com/dream-faster/fold)**: fast adaptive ML for time series. Composite models, online learning, temporal cross-validation. Built when I got tired of tools that assume stationarity.
 
@@ -99,4 +99,4 @@ aperiodic flow --preview --exchange binance-futures --symbol perpetual-NVDA-USDT
 
 Berlin · Previously London & Budapest · English, German, Hungarian · [Founders Pledge](https://founderspledge.com) member
 
-*If you run agents for several clients and each one wants its traces kept, sampled or sent somewhere different, I'd like to hear how you handle it. Same if you work in systematic trading. I follow back people who build interesting things.*
+*If you work on AI agents (especially for several clients, where each one wants their traces kept, redacted or sent somewhere different) or in systematic trading, I'm always happy to talk. I follow back people who build interesting things.*
