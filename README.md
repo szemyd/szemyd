@@ -2,7 +2,7 @@
 
 I build deep-tech infrastructure and translate it into products.
 
-**[leader0](https://leader0.com)**: a data plane for AI agents. It grew out of the machinery behind Aperiodic. [OpenSpans](https://openspans.com) is its open-source router, and leader0 Logs keeps the full traces.
+**[leader0](https://leader0.com)**: streaming infrastructure for agents. We wrote it for our own market data, now it's open source. [OpenSpans](https://openspans.com) is its router, and leader0 Logs keeps the full traces.
 
 **[Aperiodic](https://aperiodic.io)**: market microstructure data for quants, where I'm co-founder and co-CEO.
 
@@ -20,14 +20,14 @@ I build deep-tech infrastructure and translate it into products.
 
 ---
 
-### leader0: a data plane for AI agents
+### leader0: streaming infrastructure for agents
 
-We wrote our own message broker for Aperiodic, which handles massive amounts of streaming market data. It's leaderless, so writes keep going when a node fails. Agents produce the same kind of streams with their traces, so we turned it into a data plane for them.
+Aperiodic handles massive amounts of streaming market data, so we wrote our own message broker for it. Agents produce the same kind of streams with their traces, so we open-sourced it for them too.
 
 | Product | What it does |
 |---|---|
-| **[OpenSpans](https://github.com/openspans/openspans)** | Open-source router for AI agent traces. It redacts them once, before any vendor sees them, then sends each tool only what it should see (eg a full copy to your S3 bucket, a sample to Braintrust or Langfuse). Apache-2.0. |
-| **[leader0](https://github.com/aperiodic-io/leader0)** | Our leaderless message broker, written in Rust. Any node accepts writes, so there is no leader to elect when one goes down, and every agent session can have its own ordered, replicated stream. Apache-2.0. |
+| **[OpenSpans](https://github.com/openspans/openspans)** | Open-source router for agent traces. It redacts them once, before any vendor sees them, then sends each tool only what it should see (eg a full copy to your S3 bucket, a sample to Braintrust or Langfuse). Apache-2.0. |
+| **[leader0](https://github.com/aperiodic-io/leader0)** | Our message broker, written in Rust. Every agent session gets its own ordered, replicated stream. Apache-2.0. |
 | **[leader0&nbsp;Logs](https://leader0.com/logs)** | Keeps every agent session in full, for years, hosted in the EU or in your own cloud. |
 
 <p>
@@ -99,4 +99,4 @@ aperiodic flow --preview --exchange binance-futures --symbol perpetual-NVDA-USDT
 
 Berlin · Previously London & Budapest · English, German, Hungarian · [Founders Pledge](https://founderspledge.com) member
 
-*If you work on AI agents (especially for several clients, where each one wants their traces kept, redacted or sent somewhere different) or in systematic trading, I'm always happy to talk. I follow back people who build interesting things.*
+*If you run agents (especially for several clients, where each one wants their traces kept, redacted or sent somewhere different) or in systematic trading, I'm always happy to talk. I follow back people who build interesting things.*
